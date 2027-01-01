@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "paraglider_polymer:item/deku_leaf_deployed",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -12602049
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+# Build and local test data
+.gradle/
+build/
+run/
+.local/
+
+# The Paraglider base mod is not redistributed with this patch.
+libs/*.jar
+
+# Local editor and machine files
+.idea/
+.vscode/
+*.iml
+*.log

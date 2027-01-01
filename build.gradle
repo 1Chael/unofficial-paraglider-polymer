@@ -1,0 +1,66 @@
+plugins {
+    id 'fabric-loom' version '1.17.21'
+    id 'java-library'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    maven { url = "https://maven.fabricmc.net/" }
+    maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" }
+    maven { url = "https://maven.nucleoid.xyz/" }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_port_version}"
+
+    // Base mod, built from https://github.com/Dorukium/Paragliders-fabric-unofficial
+    implementation files("libs/Paraglider-fabric-26.2-26.2.1+fabric.jar")
+
+    implementation "eu.pb4:polymer-core:${project.polymer_version}"
+    implementation "eu.pb4:polymer-resource-pack:${project.polymer_version}"
+    implementation "eu.pb4:polymer-virtual-entity:${project.polymer_version}"
+    implementation "eu.pb4:polymer-blocks:${project.polymer_version}"
+    implementation "eu.pb4:polymer-reg-sync-manipulator:${project.polymer_version}"
+}
+
+// Keep the test server well inside the machine's memory budget.
+loom {
+    runs {
+        server {
+            vmArgs "-Xms256M", "-Xmx1G"
+        }
+    }
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    from("LICENSE") {
+        into "META-INF"
+    }
+}

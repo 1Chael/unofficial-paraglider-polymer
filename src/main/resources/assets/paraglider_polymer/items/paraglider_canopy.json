@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "paraglider:item/paraglider_on",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -5875371
+      }
+    ]
+  }
+}
