@@ -21,7 +21,7 @@
 | C1 Inventory | PASS | A separate server-side patch project, source, build files, GPL license and upstream base version are present. The source directory has no existing git repository or remote. |
 | C2 Upstream | PASS | Upstream: https://github.com/Tictim/Paraglider. Unofficial Fabric port: https://github.com/Dorukium/Paragliders-fabric-unofficial. No existing Polymer patch found in the checks made. |
 | C3 Licenses/assets | PASS | Patch and Paraglider-derived material GPL-3.0-only; NOTICE.md records provenance. Patch-owned item definitions are included. Base mod jar is excluded from candidate repository. |
-| C4 Fresh build | PASS | Built from `.local/a4-clean` with `clean build`; jar: `.local/a4-clean/build/libs/paraglider-polymer-1.3.1+26.2.jar`. |
+| C4 Fresh build | PASS | Cloned the private clean source repository into `.local/a4-verify-clone`, supplied the excluded licensed base jar locally, and ran `clean build`; jar: `.local/a4-verify-clone/build/libs/paraglider-polymer-1.3.1+26.2.jar`. |
 | C5 Test server | PASS | Isolated `.local/a4-server/project/run`, port 25604; log records 55 mods, overlays 20/5, seven optional registries and `Done`; the server stopped cleanly. A ViaVersion mixin class warning is expected when ViaVersion is absent. |
 | C6 Redaction | PASS | Scanned candidate source files/names and built jar for home/user/email, token/key, loopback, server data and log patterns; zero hits. Local `.local`, build, libs (including the base jar), run data, logs and worlds are ignored and excluded. History scan follows the fresh commit. |
 | C7 Project docs | PASS | README.md, LICENSE, CHANGELOG.md, .gitignore and NOTICE.md are present. |
@@ -100,7 +100,7 @@ files, filenames, git history and built jar is still required before private pus
 ## Paths
 
 - Source: `paraglider-polymer/`
-- Fresh build jar: `paraglider-polymer/.local/a4-clean/build/libs/paraglider-polymer-1.3.1+26.2.jar`
+- Fresh clone build jar: `paraglider-polymer/.local/a4-verify-clone/build/libs/paraglider-polymer-1.3.1+26.2.jar`
 - Isolated server: `paraglider-polymer/.local/a4-server/project/run/`
 - Listing: `paraglider-polymer/LISTING.md`
 - Private repo/branch: https://github.com/1Chael/unofficial-paraglider-polymer (`main`); private, fresh history.
